@@ -11,6 +11,11 @@ include(${wxWidgets_USE_FILE})
 
 add_executable(ogr2postgis src/ogr2postgis.cpp)
 add_executable(ogr2postgis_gui src/ogr2postgis_gui.cpp)
+if(MSVC)
+    # Declare the GUI as per-monitor DPI aware; without this Windows scales the
+    # window as a bitmap and it looks pixelated on high-resolution screens.
+    target_sources(ogr2postgis_gui PRIVATE src/ogr2postgis_gui.manifest)
+endif()
 
 target_compile_definitions(ogr2postgis_gui PRIVATE wxUSE_RC_MANIFEST=1 ${wxWidgets_DEFINITIONS} "$<$<CONFIG:DEBUG>:${wxWidgets_DEFINITIONS_DEBUG}>")
 target_include_directories(ogr2postgis_gui PRIVATE ${wxWidgets_INCLUDE_DIRS})

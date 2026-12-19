@@ -165,7 +165,7 @@ public:
         : wxDialog(parent, wxID_ANY, "PostgreSQL Connection") {
         const PgSettings s = loadPgSettings();
 
-        auto *grid = new wxFlexGridSizer(2, wxSize(8, 8));
+        auto *grid = new wxFlexGridSizer(2, FromDIP(wxSize(8, 8)));
         grid->AddGrowableCol(1, 1);
         const wxSize fieldSize(280, -1);
 
@@ -268,7 +268,7 @@ public:
         const ImportOptions o = loadImportOptions();
         const wxSize fieldSize(240, -1);
 
-        auto *grid = new wxFlexGridSizer(2, wxSize(8, 8));
+        auto *grid = new wxFlexGridSizer(2, FromDIP(wxSize(8, 8)));
         grid->AddGrowableCol(1, 1);
 
         grid->Add(new wxStaticText(this, wxID_ANY, "Schema"), 0, wxALIGN_CENTER_VERTICAL);
@@ -319,7 +319,7 @@ public:
         csvAutodetectCtrl->SetValue(o.csvAutodetect);
         csvBox->Add(csvAutodetectCtrl, 0, wxALL, 4);
 
-        auto *csvGrid = new wxFlexGridSizer(2, wxSize(8, 8));
+        auto *csvGrid = new wxFlexGridSizer(2, FromDIP(wxSize(8, 8)));
         csvGrid->AddGrowableCol(1, 1);
         csvGrid->Add(new wxStaticText(csvBox->GetStaticBox(), wxID_ANY, "X/longitude columns"),
                      0, wxALIGN_CENTER_VERTICAL);
@@ -507,7 +507,8 @@ private:
             }
         }
         const int fileWidth = listCtrl->GetClientSize().GetWidth() - fixed;
-        listCtrl->SetColumnWidth(COL_FILE, fileWidth > 250 ? fileWidth : 250);
+        const int minWidth = FromDIP(250);
+        listCtrl->SetColumnWidth(COL_FILE, fileWidth > minWidth ? fileWidth : minWidth);
     }
 
     void checkAll(bool check) {
@@ -555,7 +556,9 @@ bool App::OnInit() {
 wxIMPLEMENT_APP(App);
 
 Frame::Frame()
-    : wxFrame(nullptr, wxID_ANY, "ogr2postgis", wxDefaultPosition, wxSize(1100, 600)) {
+    : wxFrame(nullptr, wxID_ANY, "ogr2postgis", wxDefaultPosition, wxDefaultSize) {
+    // Sizes are given in DPI-independent pixels and scaled to the monitor
+    SetSize(FromDIP(wxSize(1100, 600)));
     auto *menuFile = new wxMenu;
     menuFile->Append(ID_OpenFiles, "Open &Files...\tCtrl+O", "Analyze one or more files");
     menuFile->Append(ID_OpenFolder, "Open F&older...\tCtrl+Shift+O", "Analyze all files in a folder");
@@ -575,16 +578,16 @@ Frame::Frame()
     // Create the list control and add columns
     listCtrl = new wxListCtrl(this, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxLC_REPORT);
     listCtrl->EnableCheckBoxes(true);
-    listCtrl->InsertColumn(COL_DRIVER, "Driver", wxLIST_FORMAT_LEFT, 110);
-    listCtrl->InsertColumn(COL_COUNT, "Count", wxLIST_FORMAT_LEFT, 70);
-    listCtrl->InsertColumn(COL_TYPE, "Type", wxLIST_FORMAT_LEFT, 100);
-    listCtrl->InsertColumn(COL_LAYER_NO, "Layer no.", wxLIST_FORMAT_LEFT, 70);
-    listCtrl->InsertColumn(COL_NAME, "Name", wxLIST_FORMAT_LEFT, 150);
-    listCtrl->InsertColumn(COL_PROJ, "Proj", wxLIST_FORMAT_LEFT, 60);
-    listCtrl->InsertColumn(COL_AUTH, "Auth", wxLIST_FORMAT_LEFT, 100);
-    listCtrl->InsertColumn(COL_FILE, "File", wxLIST_FORMAT_LEFT, 250);
-    listCtrl->InsertColumn(COL_ERROR, "Error", wxLIST_FORMAT_LEFT, 150);
-    listCtrl->InsertColumn(COL_STATUS, "Status", wxLIST_FORMAT_LEFT, 100);
+    listCtrl->InsertColumn(COL_DRIVER, "Driver", wxLIST_FORMAT_LEFT, FromDIP(110));
+    listCtrl->InsertColumn(COL_COUNT, "Count", wxLIST_FORMAT_LEFT, FromDIP(70));
+    listCtrl->InsertColumn(COL_TYPE, "Type", wxLIST_FORMAT_LEFT, FromDIP(100));
+    listCtrl->InsertColumn(COL_LAYER_NO, "Layer no.", wxLIST_FORMAT_LEFT, FromDIP(70));
+    listCtrl->InsertColumn(COL_NAME, "Name", wxLIST_FORMAT_LEFT, FromDIP(150));
+    listCtrl->InsertColumn(COL_PROJ, "Proj", wxLIST_FORMAT_LEFT, FromDIP(60));
+    listCtrl->InsertColumn(COL_AUTH, "Auth", wxLIST_FORMAT_LEFT, FromDIP(100));
+    listCtrl->InsertColumn(COL_FILE, "File", wxLIST_FORMAT_LEFT, FromDIP(250));
+    listCtrl->InsertColumn(COL_ERROR, "Error", wxLIST_FORMAT_LEFT, FromDIP(150));
+    listCtrl->InsertColumn(COL_STATUS, "Status", wxLIST_FORMAT_LEFT, FromDIP(100));
     mainSizer->Add(listCtrl, 1, wxEXPAND | wxALL, 5);
 
     // Create a progress gauge (progress bar)
