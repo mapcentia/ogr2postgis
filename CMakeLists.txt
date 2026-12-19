@@ -35,7 +35,7 @@ endif()
 # installer after packaging (see cmake/SignPackage.cmake). Otherwise signing
 # is skipped. Example:
 #   cmake -B build -DCODESIGN_CERT_SUBJECT="MapCentia ApS"
-set(CODESIGN_CERT_SUBJECT "" CACHE STRING "Subject name of the code signing certificate in the Windows certificate store")
+set(CODESIGN_CERT_SUBJECT "MapCentia ApS" CACHE STRING "Subject name of the code signing certificate in the Windows certificate store")
 set(CODESIGN_CERT_THUMBPRINT "" CACHE STRING "SHA1 thumbprint of the code signing certificate in the Windows certificate store")
 set(CODESIGN_PFX "" CACHE FILEPATH "Code signing certificate as .pfx file")
 set(CODESIGN_PFX_PASSWORD "" CACHE STRING "Password for CODESIGN_PFX")
