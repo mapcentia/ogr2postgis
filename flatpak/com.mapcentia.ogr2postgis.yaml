@@ -308,7 +308,7 @@ modules:
       - type: git
         url: https://github.com/mapcentia/ogr2postgis.git
         tag: 1.0.0
-        commit: 04c8733fbd05bd7ea1a527d58df1ad3fdab3c534
+        commit: 3af6f4e804253a049a60eb51fe8246e44435dad9
         x-checker-data:
           type: git
           tag-pattern: ^([0-9.]+)$
