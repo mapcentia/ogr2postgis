@@ -305,16 +305,18 @@ modules:
     config-opts:
       - -DCMAKE_BUILD_TYPE=Release
     sources:
-      # For a Flathub submission replace this with a tagged release:
-      #   - type: git
-      #     url: https://github.com/mapcentia/ogr2postgis.git
-      #     tag: v1.0.0
-      #     commit: <commit of the tag>
-      - type: dir
-        path: ..
-        skip:
-          - build
-          - build-flatpak
-          - .flatpak-builder
-          - cmake-build-debug
-          - cmake-build-release
+      - type: git
+        url: https://github.com/mapcentia/ogr2postgis.git
+        tag: 1.0.0
+        commit: 04c8733fbd05bd7ea1a527d58df1ad3fdab3c534
+        x-checker-data:
+          type: git
+          tag-pattern: ^([0-9.]+)$
+      # To build the working tree instead of the tagged release, replace the
+      # git source above with:
+      #   - type: dir
+      #     path: ..
+      #     skip:
+      #       - build
+      #       - build-flatpak
+      #       - .flatpak-builder
