@@ -1,15 +1,17 @@
 cmake_minimum_required(VERSION 3.28)
-project(ogr2postgis VERSION 0.1.0 LANGUAGES CXX)
+project(ogr2postgis VERSION 1.0.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 23)
 include(GNUInstallDirs)
 
 find_package(GDAL CONFIG REQUIRED)
-find_package(wxWidgets COMPONENTS gl core base REQUIRED)
+find_package(wxWidgets COMPONENTS core base REQUIRED)
 
 include(${wxWidgets_USE_FILE})
 
 add_executable(ogr2postgis src/ogr2postgis.cpp)
+# Single source for the version: "ogr2postgis --version" prints the project version.
+target_compile_definitions(ogr2postgis PRIVATE OGR2POSTGIS_VERSION="${PROJECT_VERSION}")
 add_executable(ogr2postgis_gui src/ogr2postgis_gui.cpp)
 if(MSVC)
     # Declare the GUI as per-monitor DPI aware; without this Windows scales the
@@ -116,6 +118,17 @@ else()
     # On Linux the shared libraries come from the distribution packages.
     install(TARGETS ogr2postgis ogr2postgis_gui
             RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+endif()
+
+# Desktop integration: launcher, icon and AppStream metadata (also used by Flatpak).
+if(UNIX AND NOT APPLE)
+    set(APP_ID "com.mapcentia.ogr2postgis")
+    install(FILES data/${APP_ID}.desktop
+            DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
+    install(FILES data/${APP_ID}.svg
+            DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps)
+    install(FILES data/${APP_ID}.metainfo.xml
+            DESTINATION ${CMAKE_INSTALL_DATADIR}/metainfo)
 endif()
 
 set(CPACK_PACKAGE_NAME "${PROJECT_NAME}")

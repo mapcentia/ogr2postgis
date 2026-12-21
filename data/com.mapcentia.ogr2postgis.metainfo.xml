@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.mapcentia.ogr2postgis</id>
+  <name>ogr2postgis</name>
+  <summary>Inspect geodata files and import them into PostGIS</summary>
+  <summary xml:lang="da">Undersøg geodatafiler og importér dem til PostGIS</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-only</project_license>
+  <developer id="com.mapcentia">
+    <name>MapCentia ApS</name>
+  </developer>
+  <description>
+    <p>
+      ogr2postgis scans files and whole directory trees for geospatial vector
+      data, shows what it finds, and imports the layers you select into a
+      PostgreSQL/PostGIS database.
+    </p>
+    <ul>
+      <li>Reads MapInfo TAB, Shapefile, GML, GeoJSON, GeoPackage, File Geodatabase, FlatGeobuf, Parquet and CSV</li>
+      <li>Handles every layer of multi-layer files</li>
+      <li>Detects geometry type, projection and authority code per layer</li>
+      <li>Reads and imports in parallel on all CPU cores</li>
+      <li>Falls back to another character set when a file is not UTF-8</li>
+      <li>Reports read and import errors per layer</li>
+    </ul>
+    <p>
+      The command line tool is included and can be run with
+      <code>flatpak run --command=ogr2postgis com.mapcentia.ogr2postgis</code>.
+    </p>
+  </description>
+  <launchable type="desktop-id">com.mapcentia.ogr2postgis.desktop</launchable>
+  <url type="homepage">https://github.com/mapcentia/ogr2postgis</url>
+  <url type="bugtracker">https://github.com/mapcentia/ogr2postgis/issues</url>
+  <url type="vcs-browser">https://github.com/mapcentia/ogr2postgis</url>
+  <provides>
+    <binary>ogr2postgis_gui</binary>
+    <binary>ogr2postgis</binary>
+  </provides>
+  <categories>
+    <category>Science</category>
+    <category>Geography</category>
+  </categories>
+  <branding>
+    <color type="primary" scheme_preference="light">#8fc1ee</color>
+    <color type="primary" scheme_preference="dark">#255f9e</color>
+  </branding>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="1.0.0" date="2026-12-21">
+      <description>
+        <p>First release with a graphical interface.</p>
+      </description>
+    </release>
+  </releases>
+</component>

@@ -36,3 +36,8 @@
 /cmake-build-release/
 /cmake-build-debug/
 /.idea/
+
+# Flatpak build output
+/.flatpak-builder/
+/build-flatpak/
+/flatpak-repo/

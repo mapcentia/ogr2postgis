@@ -1,7 +1,7 @@
 /*
  * @author     Martin Høgh <mh@mapcentia.com>
  * @copyright  2013-2025 MapCentia ApS
- * @license    http://www.gnu.org/licenses/#AGPL  GNU AFFERO GENERAL PUBLIC LICENSE 3
+ * @license    http://www.gnu.org/licenses/#GPL  GNU GENERAL PUBLIC LICENSE 3
  */
 
 #include "ogr2postgis.hpp"
@@ -36,7 +36,7 @@ ProgressBar importBar{
 
 int main(int argc, char *argv[]) {
     configureDataPaths();
-    ArgumentParser program("ogr2postgis", "2022.5.0");
+    ArgumentParser program("ogr2postgis", OGR2POSTGIS_VERSION);
     program.add_argument("-o", "--schema").help("Output PostgreSQL schema.").default_value(
         std::string{"public"});
     program.add_argument("-t", "--t_srs").help(

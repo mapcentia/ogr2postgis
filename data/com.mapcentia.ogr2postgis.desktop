@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=ogr2postgis
+GenericName=Geodata Importer
+Comment=Inspect geospatial vector files and import them into PostGIS
+Comment[da]=Undersøg geografiske vektorfiler og importér dem til PostGIS
+Exec=ogr2postgis_gui
+Icon=com.mapcentia.ogr2postgis
+Terminal=false
+Categories=Science;Geography;
+Keywords=GIS;GDAL;OGR;PostGIS;PostgreSQL;Shapefile;GeoPackage;GeoJSON;
+StartupNotify=true
+StartupWMClass=ogr2postgis_gui

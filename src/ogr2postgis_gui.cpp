@@ -1,7 +1,7 @@
 /*
  * @author     Martin Høgh <mh@mapcentia.com>
  * @copyright  2013-2025 MapCentia ApS
- * @license    http://www.gnu.org/licenses/#AGPL  GNU AFFERO GENERAL PUBLIC LICENSE 3
+ * @license    http://www.gnu.org/licenses/#GPL  GNU GENERAL PUBLIC LICENSE 3
  */
 
 #include <wx/wx.h>
@@ -12,6 +12,7 @@
 #include <wx/dirdlg.h>
 #include <wx/filedlg.h>
 #include <wx/config.h>
+#include <wx/stdpaths.h>
 #include <wx/spinctrl.h>
 #include <wx/radiobox.h>
 #include <wx/statline.h>
@@ -543,6 +544,13 @@ private:
 
 bool App::OnInit() {
     SetAppName("ogr2postgis");
+#ifdef __WXGTK__
+    // Keep settings in $XDG_CONFIG_HOME, which is also where a Flatpak sandbox
+    // expects them. An existing ~/.ogr2postgis from earlier versions stays in use.
+    if (!wxFileExists(wxGetHomeDir() + "/.ogr2postgis")) {
+        wxStandardPaths::Get().SetFileLayout(wxStandardPaths::FileLayout_XDG);
+    }
+#endif
     // Follow the OS light/dark theme. Automatic on GTK, opt-in on Windows.
 #if wxCHECK_VERSION(3, 3, 0)
     SetAppearance(Appearance::System);
