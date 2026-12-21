@@ -74,50 +74,24 @@ flatpak run org.flatpak.Builder --user --install --force-clean build-flatpak fla
 
 The manifest builds the tagged release from GitHub, not the working tree. A comment at the end of the manifest shows how to build the working tree instead.
 
-Run:
+Run the graphical interface:
 <pre>
-flatpak run com.mapcentia.ogr2postgis                                  # graphical interface
-flatpak run --command=ogr2postgis com.mapcentia.ogr2postgis [options] path   # command line tool
+flatpak run com.mapcentia.ogr2postgis
 </pre>
 
-The Flatpak runs in a sandbox, which means:
-- Files in `/tmp` on the host are not visible. All other host files are.
-- PostgreSQL must be reached over TCP, e.g. `host='127.0.0.1'`. The Unix socket in `/var/run/postgresql` is not available.
+The Flatpak runs in a sandbox without access to your files. The graphical interface gets access to exactly the files and folders you pick in the file dialogs:
+- **Open Folder...** gives access to the chosen folder and everything below it. Use this for formats that consist of several files, such as Shapefile (.shp, .dbf, .shx, .prj) and MapInfo TAB.
+- **Open Files...** gives access to the chosen files only. For a Shapefile or TAB file, select all of its files in the dialog, or open the folder instead.
+- The File column shows the sandbox path (`/run/user/.../doc/...`) instead of the original path.
 
-Example:
+The command line tool has no file dialog, so give it access to the data when starting it:
 <pre>
-$ ogr2postgis . 
-+----------------+-------+--------------------+-----------+--------------------+------+------------+----------------------------------------------------------+------------------------------------------------------------------------+
-|     Driver     | Count |        Type        | Layer no. |        Name        | Proj |    Auth    |                           File                           |                                  Error                                 |
-+----------------+-------+--------------------+-----------+--------------------+------+------------+----------------------------------------------------------+------------------------------------------------------------------------+
-|                | 0     |                    | 0         |                    |      |            | mapinfo/DAGIREF_MAPINFO_UTM32-EUREF89/ADM/RETSKR.tab     | Open() failed for mapinfo/DAGIREF_MAPINFO_UTM32-EUREF89/ADM/RETSKR.dat |
-+----------------+-------+--------------------+-----------+--------------------+------+------------+----------------------------------------------------------+------------------------------------------------------------------------+
-| GPKG           | 553   | point(m)           | 0         | train_stations     | True | EPSG:25832 | mapinfo/test.gpkg                                        |                                                                        |
-+----------------+-------+--------------------+-----------+--------------------+------+------------+----------------------------------------------------------+------------------------------------------------------------------------+
-| ESRI Shapefile | 27    | multilinestring(m) | 0         | latin1             | True | EPSG:25832 | mapinfo/latin1.shp                                       |                                                                        |
-+----------------+-------+--------------------+-----------+--------------------+------+------------+----------------------------------------------------------+------------------------------------------------------------------------+
-| GPKG           | 218   | polygon            | 1         | city_center        | True | EPSG:25832 | mapinfo/test.gpkg                                        |                                                                        |
-+----------------+-------+--------------------+-----------+--------------------+------+------------+----------------------------------------------------------+------------------------------------------------------------------------+
-| GPKG           | 2     | linestring         | 2         | layers:linje       | True | EPSG:4326  | mapinfo/test.gpkg                                        |                                                                        |
-+----------------+-------+--------------------+-----------+--------------------+------+------------+----------------------------------------------------------+------------------------------------------------------------------------+
-| GPKG           | 27    | multilinestring    | 3         | test               | True | EPSG:25832 | mapinfo/test.gpkg                                        |                                                                        |
-+----------------+-------+--------------------+-----------+--------------------+------+------------+----------------------------------------------------------+------------------------------------------------------------------------+
-| MapInfo File   | 350   | polygon(m)         | 0         | BDC_Land_Interests | True | -          | mapinfo/BDC_Land_Interests.tab                           |                                                                        |
-+----------------+-------+--------------------+-----------+--------------------+------+------------+----------------------------------------------------------+------------------------------------------------------------------------+
-| MapInfo File   | 1330  | polygon            | 0         | POSTNUMMER         | True | -          | mapinfo/DAGIREF_MAPINFO_UTM32-EUREF89/ADM/POSTNUMMER.tab |                                                                        |
-+----------------+-------+--------------------+-----------+--------------------+------+------------+----------------------------------------------------------+------------------------------------------------------------------------+
-| MapInfo File   | 1484  | polygon            | 0         | POLITIKR           | True | -          | mapinfo/DAGIREF_MAPINFO_UTM32-EUREF89/ADM/POLITIKR.tab   |                                                                        |
-+----------------+-------+--------------------+-----------+--------------------+------+------------+----------------------------------------------------------+------------------------------------------------------------------------+
-| MapInfo File   | 1478  | polygon            | 0         | REGION             | True | -          | mapinfo/DAGIREF_MAPINFO_UTM32-EUREF89/ADM/REGION.tab     |                                                                        |
-+----------------+-------+--------------------+-----------+--------------------+------+------------+----------------------------------------------------------+------------------------------------------------------------------------+
-| MapInfo File   | 1575  | polygon            | 0         | KOMMUNE            | True | -          | mapinfo/DAGIREF_MAPINFO_UTM32-EUREF89/ADM/KOMMUNE.tab    |                                                                        |
-+----------------+-------+--------------------+-----------+--------------------+------+------------+----------------------------------------------------------+------------------------------------------------------------------------+
-| MapInfo File   | 1574  | polygon            | 0         | OPSTILKR           | True | -          | mapinfo/DAGIREF_MAPINFO_UTM32-EUREF89/ADM/OPSTILKR.tab   |                                                                        |
-+----------------+-------+--------------------+-----------+--------------------+------+------------+----------------------------------------------------------+------------------------------------------------------------------------+
-| MapInfo File   | 3856  | polygon            | 0         | SOGN               | True | -          | mapinfo/DAGIREF_MAPINFO_UTM32-EUREF89/ADM/SOGN.tab       |                                                                        |
-+----------------+-------+--------------------+-----------+--------------------+------+------------+----------------------------------------------------------+------------------------------------------------------------------------+
-Total of 13 layer(s) in 10 file(s) processed in 626ms using GDAL 3.4.1, released 2021/12/27
-
-
-
+flatpak run --filesystem=/path/to/data:ro --command=ogr2postgis com.mapcentia.ogr2postgis [options] /path/to/data
 </pre>
+
+To give the app permanent access to a folder, for both the graphical interface and the command line tool:
+<pre>
+flatpak override --user --filesystem=/path/to/data:ro com.mapcentia.ogr2postgis
+</pre>
+
+PostgreSQL must be reached over TCP, e.g. `host='127.0.0.1'`. The Unix socket in `/var/run/postgresql` is not available.
