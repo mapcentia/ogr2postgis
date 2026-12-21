@@ -1,13 +1,11 @@
 # Flatpak manifest for ogr2postgis.
 #
 # Build and install locally (from the repository root):
-#   flatpak run org.flatpak.Builder --user --install --force-clean \
-#       build-flatpak flatpak/com.mapcentia.ogr2postgis.yaml
+#   flatpak run org.flatpak.Builder --user --install --force-clean --disable-rofiles-fuse build-flatpak flatpak/com.mapcentia.ogr2postgis.yaml
 #
 # Run:
-#   flatpak run com.mapcentia.ogr2postgis                         # GUI
-#   flatpak run --filesystem=/path/to/data:ro --command=ogr2postgis \
-#       com.mapcentia.ogr2postgis /path/to/data                   # CLI
+#   flatpak run com.mapcentia.ogr2postgis    # GUI
+#   flatpak run --filesystem=/path/to/data:ro --command=ogr2postgis  com.mapcentia.ogr2postgis /path/to/data   # CLI
 id: com.mapcentia.ogr2postgis
 runtime: org.freedesktop.Platform
 runtime-version: '26.08'
@@ -309,6 +307,8 @@ modules:
           - build
           - build-flatpak
           - .flatpak-builder
+          - cmake-build-debug
+          - cmake-build-release
 
 #      - type: git
 #        url: https://github.com/mapcentia/ogr2postgis.git
