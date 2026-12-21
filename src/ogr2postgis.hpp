@@ -460,6 +460,9 @@ namespace ogr2postgis {
      * @param callback2
      * @param callback3
      * @param callback4
+     * @param fileDone optional; called once per file when all its layers have
+     *                 been read (also for files with no layers or that fail to
+     *                 open). Called concurrently from the worker threads.
      * @return
      */
     inline std::vector<layer> start(
@@ -468,7 +471,8 @@ namespace ogr2postgis {
         const std::function<void(std::vector<std::string>)> &callback1,
         const std::function<void(layer)> &callback2,
         const std::function<void(std::vector<layer>)> &callback3,
-        const std::function<void(layer)> &callback4
+        const std::function<void(layer)> &callback4,
+        const std::function<void(const std::string &)> &fileDone = nullptr
     ) {
         GDALAllRegister();
         layers.clear();
@@ -524,7 +528,10 @@ namespace ogr2postgis {
 
         // 4) now import each in parallel, passing along its own ext
         for (auto &fe: fileEntries) {
-            pool.push_task(openSource, fe.first, fe.second, callback2);
+            pool.push_task([&fe, &callback2, &fileDone] {
+                openSource(fe.first, fe.second, callback2);
+                if (fileDone) fileDone(fe.first);
+            });
         }
         pool.wait_for_tasks();
 
@@ -552,9 +559,10 @@ namespace ogr2postgis {
         const std::function<void(std::vector<std::string>)> &callback1,
         const std::function<void(layer)> &callback2,
         const std::function<void(std::vector<layer>)> &callback3,
-        const std::function<void(layer)> &callback4
+        const std::function<void(layer)> &callback4,
+        const std::function<void(const std::string &)> &fileDone = nullptr
     ) {
-        return start(config, std::vector<std::string>{path}, callback1, callback2, callback3, callback4);
+        return start(config, std::vector<std::string>{path}, callback1, callback2, callback3, callback4, fileDone);
     }
 
     inline void

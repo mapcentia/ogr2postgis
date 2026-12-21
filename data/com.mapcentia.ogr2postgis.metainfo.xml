@@ -44,6 +44,12 @@
     <color type="primary" scheme_preference="light">#8fc1ee</color>
     <color type="primary" scheme_preference="dark">#255f9e</color>
   </branding>
+  <screenshots>
+    <screenshot type="default">
+      <caption>Layers found in a folder, ready to import into PostGIS</caption>
+      <image>https://raw.githubusercontent.com/mapcentia/ogr2postgis/master/data/screenshots/main-window.png</image>
+    </screenshot>
+  </screenshots>
   <content_rating type="oars-1.1"/>
   <releases>
     <release version="1.0.0" date="2026-12-21">

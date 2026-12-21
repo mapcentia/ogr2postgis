@@ -529,12 +529,26 @@ private:
         selectNoneButton->Enable(enabled);
     }
 
+    // Only call before the worker thread is started: it zeroes the counter.
     void resetProgress(int total) {
+        {
+            std::lock_guard<std::mutex> lock(mtx);
+            processedCount = 0;
+        }
+        setProgressTotal(total);
+    }
+
+    // Sets the total without touching the counter. The total of an analysis is
+    // only known after the scan, when workers may already have counted files.
+    void setProgressTotal(int total) {
+        int done; {
+            std::lock_guard<std::mutex> lock(mtx);
+            done = static_cast<int>(processedCount);
+        }
         totalFiles = total;
-        processedCount = 0;
         progressGauge->SetRange(total > 0 ? total : 1);
-        progressGauge->SetValue(0);
-        progressText->SetLabel(wxString::Format("0/%d", total));
+        progressGauge->SetValue(std::min(done, progressGauge->GetRange()));
+        progressText->SetLabel(wxString::Format("%d/%d", done, total));
     }
 
     void startAnalysis(std::vector<std::string> paths);
@@ -773,14 +787,17 @@ void Frame::startAnalysis(std::vector<std::string> paths) {
         config cfg; // import stays false: analysis only
         auto lCallback1 = [this](const std::vector<std::string> &fileNames) {
             CallAfter([this, total = static_cast<int>(fileNames.size())]() {
-                resetProgress(total);
+                setProgressTotal(total);
             });
         };
         auto lCallback2 = [this](const layer &l) {
             UpdateListEvent event(UPDATE_LIST_TYPE, wxID_ANY);
             event.SetLayer(l);
             wxPostEvent(this, event);
-
+        };
+        // Progress counts files, matching the total from lCallback1; a file
+        // can hold several layers or none.
+        auto lFileDone = [this](const std::string &) {
             std::lock_guard<std::mutex> lock(mtx);
             processedCount++;
             auto *evt = new wxThreadEvent(PROGRESS_UPDATE_EVENT);
@@ -789,7 +806,7 @@ void Frame::startAnalysis(std::vector<std::string> paths) {
         };
         std::string errorMsg;
         try {
-            start(cfg, paths, lCallback1, lCallback2, nullptr, nullptr);
+            start(cfg, paths, lCallback1, lCallback2, nullptr, nullptr, lFileDone);
         } catch (const std::exception &e) {
             errorMsg = e.what();
         }

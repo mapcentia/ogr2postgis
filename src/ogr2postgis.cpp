@@ -109,7 +109,11 @@ int main(int argc, char *argv[]) {
         if (!config.json) readBar.set_option(indicators::option::MaxProgress{fileNames.size()});
     };
 
-    auto lCallback2 = [config](const layer &l) {
+    auto lCallback2 = [](const layer &) {
+    };
+
+    // The read bar counts files, matching the total set in lCallback1
+    auto lFileDone = [config](const std::string &) {
         if (!config.json) readBar.tick();
     };
 
@@ -121,7 +125,7 @@ int main(int argc, char *argv[]) {
         if (!config.json) importBar.tick();
     };
 
-    std::vector<layer> layers = start(config, path, lCallback1, lCallback2, lCallback3, lCallback4);
+    std::vector<layer> layers = start(config, path, lCallback1, lCallback2, lCallback3, lCallback4, lFileDone);
 
     // Print out
     if (!config.json) {
