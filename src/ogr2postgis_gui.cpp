@@ -16,6 +16,7 @@
 #include <wx/spinctrl.h>
 #include <wx/radiobox.h>
 #include <wx/statline.h>
+#include <wx/iconbndl.h>
 #include <mutex>
 #include <thread>
 
@@ -581,6 +582,10 @@ Frame::Frame()
     : wxFrame(nullptr, wxID_ANY, "ogr2postgis", wxDefaultPosition, wxDefaultSize) {
     // Sizes are given in DPI-independent pixels and scaled to the monitor
     SetSize(FromDIP(wxSize(1100, 600)));
+#ifdef __WXMSW__
+    // All sizes of the icon embedded by res/ogr2postgis_gui.rc
+    SetIcons(wxIconBundle("appicon", nullptr));
+#endif
     auto *menuFile = new wxMenu;
     menuFile->Append(ID_OpenFiles, "Open &Files...\tCtrl+O", "Analyze one or more files");
     menuFile->Append(ID_OpenFolder, "Open F&older...\tCtrl+Shift+O", "Analyze all files in a folder");
